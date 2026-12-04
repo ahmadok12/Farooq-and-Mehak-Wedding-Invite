@@ -1,9 +1,13 @@
-# Mehak & Farooq — Wedding Invitation
+# Farooq & Mehak — Wedding Invitation
 
-Interactive wedding invitation (Mehndi 27 Dec · Barat 28 Dec · Walima 29 Dec 2026).
+Animated wedding invitation hero (27–29 December 2026).
 
-- `index.html` is the whole site: a single self-contained page.
-- 3D envelope, ribbon and wax seal built with three.js (path-traced still on WebGPU desktops), animations with GSAP.
-- Libraries load from the jsDelivr CDN, so the page needs an internet connection.
+Flow: preloader → "Tap to open" seal over the palace doors → video plays with a follow-cam zoom on the couple → holds on the last frame → screen blurs, wind and rose petals sweep across → names, invitation line and dates fade in.
+
+- `index.html` — the whole page (HTML/CSS/JS, no build step).
+- `assets/hero.mp4` — the hero video (faststart for quick streaming); `assets/first.jpg`, `assets/last.jpg` — poster and end frames.
+- Fonts load from Google Fonts, so the page needs an internet connection.
+
+The earlier 3D envelope version is in this repo's git history (commit e53d87f).
 
 To publish: Settings → Pages → Deploy from branch → `main` / root.
