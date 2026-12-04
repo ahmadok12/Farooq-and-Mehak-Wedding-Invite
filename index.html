@@ -130,9 +130,8 @@
     align-items:center;gap:12px;left:50%;transform:translateX(-50%);opacity:0;pointer-events:none;transition:opacity 1s ease .6s}
   .cue{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--gold-hi);text-decoration:none;
     font-size:11px;letter-spacing:.4em;text-transform:uppercase;padding-left:.4em}
-  .cue i{display:block;width:1px;height:30px;background:linear-gradient(var(--gold-hi),transparent);
-    animation:drip 2s ease-in-out infinite;transform-origin:top}
-  @keyframes drip{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+  .cue svg{width:22px;height:22px;animation:nudge 1.8s ease-in-out infinite}
+  @keyframes nudge{0%,100%{transform:translateY(0);opacity:.75}50%{transform:translateY(6px);opacity:1}}
   .hero.done .ctrl{opacity:1;pointer-events:auto}
   .ctrl button{font:inherit;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--ivory);
     background:rgba(12,31,25,.45);border:1px solid rgba(216,181,106,.5);border-radius:999px;
@@ -251,7 +250,7 @@
   .sound.muted .off{display:block}
 
   @media (prefers-reduced-motion: reduce){
-    .cue i{animation:none}
+    .cue svg{animation:none}
   }
 
   @media (prefers-reduced-motion: reduce){
@@ -307,7 +306,7 @@
     </div>
 
     <div class="ctrl">
-      <a class="cue" href="#ayat">Scroll<i></i></a>
+      <a class="cue" href="#ayat" aria-label="Scroll to the invitation details"><span>Scroll to explore</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8l6 6 6-6"/><path d="M6 13l6 6 6-6" opacity=".5"/></svg></a>
       <button id="replay" type="button">Replay</button>
     </div>
   </div>
@@ -656,7 +655,7 @@ addEventListener('DOMContentLoaded', () => {
       if (motion){
         gsap.to('#invite', { yPercent: -18, opacity: .15, ease: 'none',
           scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
-        gsap.to('.ctrl', { opacity: 0, ease: 'none',
+        gsap.fromTo('.ctrl > *', { opacity: 1 }, { opacity: 0, ease: 'none', immediateRender: false,
           scrollTrigger: { trigger: '#hero', start: 'top top', end: '20% top', scrub: true } });
       }
 
